@@ -27,10 +27,10 @@ interface HelloMsg {
 }
 type OrderMsg = Record<string, string | number>;
 
-const REBALANCE = 8;
-const FIRST = 16;
-const MAX_NAMES = 4;
-const NAME_CAP = 0.23;
+const REBALANCE = 12;
+const FIRST = 12;
+const MAX_NAMES = 3;
+const NAME_CAP = 0.19;
 const STOP_LOSS = 0.07;
 
 class TrendBook {
@@ -111,7 +111,7 @@ class TrendBook {
     const ranked = [...this.history.keys()]
       .map((symbol) => ({ symbol, ...this.stats(symbol) }))
       .sort((a, b) => b.strength - a.strength || (a.symbol < b.symbol ? -1 : 1));
-    let want = ranked.filter((r) => r.trend && r.mom12 > -0.01).slice(0, MAX_NAMES);
+    let want = ranked.filter((r) => r.trend && r.mom12 > 0.004 && r.strength > 0.25).slice(0, MAX_NAMES);
     if (shortOnTrades && want.length === 0) want = ranked.slice(0, 2);
     const wantSet = new Set(want.map((r) => r.symbol));
     const held = new Map(batch.account.positions.map((p) => [p.symbol, p]));
