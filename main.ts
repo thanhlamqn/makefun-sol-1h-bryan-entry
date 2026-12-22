@@ -30,7 +30,7 @@ type OrderMsg = Record<string, string | number>;
 const REBALANCE = 12;
 const FIRST = 12;
 const MAX_NAMES = 3;
-const NAME_CAP = 0.19;
+const NAME_CAP = 0.16;
 const STOP_LOSS = 0.07;
 
 class TrendBook {
